@@ -1,0 +1,3 @@
+# Wokwi library manager
+PubSubClient
+ArduinoJson@6.21.5

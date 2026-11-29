@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SoundGuard sound event (audio node -> server)",
+  "description": "Published by an audio node on soundguard/cheick-alberic/events (broker.emqx.io), QoS 0, not retained, when a threat class passes the alert threshold. The server only needs class, confidence and timestamp; the other fields are for logging and measurement.",
+  "type": "object",
+  "required": [
+    "class",
+    "confidence",
+    "timestamp"
+  ],
+  "properties": {
+    "class": {
+      "type": "string",
+      "enum": [
+        "gunshot",
+        "scream"
+      ]
+    },
+    "timestamp": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "detection time, Unix epoch seconds (2 decimals); null before NTP sync"
+    },
+    "v": {
+      "type": "integer",
+      "const": 1,
+      "description": "payload version"
+    },
+    "node_id": {
+      "type": "string",
+      "examples": [
+        "audio-node-01"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "examples": [
+        "Building A / Hallway 2"
+      ]
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "gunshot",
+        "scream"
+      ],
+      "description": "same as class (kept for older listeners)"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "background",
+        "gunshot",
+        "scream"
+      ],
+      "properties": {
+        "background": {
+          "type": "number"
+        },
+        "gunshot": {
+          "type": "number"
+        },
+        "scream": {
+          "type": "number"
+        }
+      }
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high"
+      ],
+      "description": "gunshot = critical, scream = high"
+    },
+    "dsp_ms": {
+      "type": "number",
+      "description": "feature extraction time on the node"
+    },
+    "inference_ms": {
+      "type": "number",
+      "description": "classifier time on the node"
+    },
+    "model": {
+      "type": "string",
+      "examples": [
+        "ei-cnn-int8",
+        "rule-baseline-sim"
+      ]
+    },
+    "ts": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "UTC ISO-8601 detection time, null before NTP sync"
+    },
+    "ts_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "detection time, Unix epoch ms; server uses it for sound-to-alert delay"
+    },
+    "uptime_ms": {
+      "type": "integer"
+    },
+    "seq": {
+      "type": "integer",
+      "description": "per-node event counter, detects lost messages"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "wokwi-sim",
+        "device"
+      ]
+    },
+    "sim_truth": {
+      "type": "string",
+      "description": "simulator only: the class that was injected"
+    }
+  }
+}
